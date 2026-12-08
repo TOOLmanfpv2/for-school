@@ -367,7 +367,7 @@ function goTo(pageId){
    the global `__templateImageRefs` object. If not present, fall back to safe
    Wikimedia images. */
 
-(function setMenuImages(){
+
   const rouletteImg = document.getElementById('img-roulette');
   goTo('trivia')
 
@@ -383,7 +383,7 @@ function goTo(pageId){
     rouletteImg.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaMHizBM3qYvqhMb16evkSxN0cooFfZbmHmNkNR0ivbA&s=10";
     pokerImg.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKPKGyAZwKQLbmuvEkcWGyRPI51NtJ7RW4UJiKbUmg5w&s=10";
   }
-})();
+
 
 /* -------------------------
    Full Roulette Implementation
