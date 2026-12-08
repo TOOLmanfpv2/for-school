@@ -369,7 +369,7 @@ function goTo(pageId){
 
 
   const rouletteImg = document.getElementById('img-roulette');
-  goTo('trivia')
+  
 
   // Try to use platform-provided refs (these variables are injected by the environment that returned images).
   // If not available, use fallback public images.
@@ -377,11 +377,11 @@ function goTo(pageId){
 
   if(refs && refs.length >= 2){
     rouletteImg.src = refs[0].url || refs[0].thumb || refs[0].ref || '';
-    pokerImg.src = refs[1].url || refs[1].thumb || refs[1].ref || '';
+
   } else {
     // Fallback images (public domain / Wikimedia)
     rouletteImg.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaMHizBM3qYvqhMb16evkSxN0cooFfZbmHmNkNR0ivbA&s=10";
-    pokerImg.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKPKGyAZwKQLbmuvEkcWGyRPI51NtJ7RW4UJiKbUmg5w&s=10";
+  
   }
 
 
