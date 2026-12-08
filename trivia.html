@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Deep Dive Trivia</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(#87ceeb,#001a33);
+    color:white;
+    min-height:100vh;
+}
+
+#topBar{
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding:20px;
+    background:rgba(0,0,0,.4);
+    font-size:22px;
+}
+
+#game{
+    max-width:800px;
+    margin:auto;
+    padding:30px;
+}
+
+#questionCard{
+    background:rgba(255,255,255,.1);
+    padding:25px;
+    border-radius:15px;
+}
+
+#question{
+    font-size:30px;
+    margin-bottom:20px;
+}
+
+.answer{
+    width:100%;
+    padding:15px;
+    margin:8px 0;
+    border:none;
+    border-radius:10px;
+    background:#0d6efd;
+    color:white;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.answer:hover{
+    background:#0b5ed7;
+}
+
+#difficulty{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.diffBtn{
+    padding:12px 20px;
+    margin:5px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:gold;
+    font-weight:bold;
+}
+
+#resultScreen{
+    display:none;
+    text-align:center;
+    margin-top:30px;
+}
+
+#restart{
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:limegreen;
+    color:white;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="topBar">
+
+<div>
+✅ Correct:
+<span id="correct">0</span>
+</div>
+
+<div>
+❌ Wrong:
+<span id="wrong">0</span>
+</div>
+
+<div>
+💎 Treasure:
+<span id="treasure">0</span>
+</div>
+
+</div>
+
+<div id="game">
+
+<div id="difficulty">
+
+<h1>🌊 Deep Dive Trivia</h1>
+<br>
+
+<button class="diffBtn" onclick="startGame('easy')">
+Easy
+</button>
+
+<button class="diffBtn" onclick="startGame('normal')">
+Normal
+</button>
+
+<button class="diffBtn" onclick="startGame('hard')">
+Hard
+</button>
+
+</div>
+
+<div id="questionCard">
+
+<div id="question">
+Choose Difficulty To Begin
+</div>
+
+<div id="answers"></div>
+
+</div>
+
+<div id="resultScreen">
+
+<h1>🏆 Expedition Complete!</h1>
+
+<br>
+
+<h2>
+Score:
+<span id="finalScore"></span>
+</h2>
+
+<br>
+
+<h2>
+Treasure:
+💎 <span id="treasureScore"></span>
+</h2>
+
+<br>
+
+<button id="restart">
+Play Again
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+question:"What does HTML stand for?",
+answers:[
+"HyperText Markup Language",
+"HighText Machine Language",
+"Home Tool Markup Language",
+"Hyper Transfer Machine Language"
+],
+correct:0
+},
+
+{
+question:"What does CSS stand for?",
+answers:[
+"Cascading Style Sheets",
+"Computer Style Sheets",
+"Creative Style Sheets",
+"Color Style Sheets"
+],
+correct:0
+},
+
+{
+question:"Which language makes websites interactive?",
+answers:[
+"JavaScript",
+"CSS",
+"HTML",
+"PNG"
+],
+correct:0
+},
+
+{
+question:"Which planet is known as the Red Planet?",
+answers:[
+"Mars",
+"Earth",
+"Jupiter",
+"Venus"
+],
+correct:0
+},
+
+{
+question:"How many sides does a hexagon have?",
+answers:[
+"6",
+"5",
+"7",
+"8"
+],
+correct:0
+},
+
+{
+question:"What game is famous for blocks and crafting?",
+answers:[
+"Minecraft",
+"Tetris",
+"Pong",
+"Pac‑Man"
+],
+correct:0
+},
+
+{
+question:"What does FPS mean?",
+answers:[
+"Frames Per Second",
+"Files Per Second",
+"Fast Pixel System",
+"Frame Program Speed"
+],
+correct:0
+}
+
+];
+
+let currentQuestion = 0;
+let correct = 0;
+let wrong = 0;
+let treasure = 0;
+
+let difficultyMultiplier = 1;
+
+const questionEl =
+document.getElementById("question");
+
+const answersEl =
+document.getElementById("answers");
+
+function startGame(mode){
+
+document.getElementById(
+"difficulty"
+).style.display =
+"none";
+
+if(mode === "easy"){
+difficultyMultiplier = 1;
+}
+
+if(mode === "normal"){
+difficultyMultiplier = 2;
+}
+
+if(mode === "hard"){
+difficultyMultiplier = 4;
+}
+
+loadQuestion();
+
+}
+
+function loadQuestion(){
+
+if(currentQuestion >= questions.length){
+
+document.getElementById(
+"questionCard"
+).style.display =
+"none";
+
+document.getElementById(
+"resultScreen"
+).style.display =
+"block";
+
+document.getElementById(
+"finalScore"
+).textContent =
+correct + "/" + questions.length;
+
+document.getElementById(
+"treasureScore"
+).textContent =
+treasure;
+
+return;
+}
+
+let q =
+questions[currentQuestion];
+
+questionEl.textContent =
+q.question;
+
+answersEl.innerHTML = "";
+
+q.answers.forEach(
+(answer,index)=>{
+
+let btn =
+document.createElement("button");
+
+btn.className =
+"answer";
+
+btn.textContent =
+answer;
+
+btn.onclick =
+function(){
+
+if(index === q.correct){
+
+correct++;
+
+let loot =
+(Math.floor(
+Math.random()*50
+)+25)
+*
+difficultyMultiplier;
+
+treasure += loot;
+
+document.getElementById(
+"correct"
+).textContent =
+correct;
+
+document.getElementById(
+"treasure"
+).textContent =
+treasure;
+
+}
+else{
+
+wrong++;
+
+document.getElementById(
+"wrong"
+).textContent =
+wrong;
+
+}
+
+currentQuestion++;
+
+loadQuestion();
+
+};
+
+answersEl.appendChild(btn);
+
+});
+
+}
+
+document.getElementById(
+"restart"
+).onclick =
+function(){
+
+location.reload();
+
+};
+
+</script>
+
+</body>
+</html>

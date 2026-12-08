@@ -141,10 +141,11 @@ function checkPassword() {
 
         <br><br>
 
-        <!-- Poker -->
-        <div class="game-card" onclick="goTo('poker')" title="Poker">
-            <img id="img-poker" alt="Poker table">
-        </div>
+        <!-- Deep Dive Trivia -->
+<div class="game-card" onclick="goTo('trivia')" title="Deep Dive Trivia">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800"
+alt="Deep Dive Trivia">
+</div>
 
         <br><br>
 
@@ -219,12 +220,26 @@ function checkPassword() {
     </div>
   </div>
 
-  <!-- POKER PAGE (placeholder) -->
-  <div id="poker" class="page">
-    <h1>Poker</h1>
-    <p>Placeholder for Poker. No game added yet.</p>
-    <button onclick="goTo('main')" class="ghost">Return to Menu</button>
-  </div>
+  <!-- TRIVIA PAGE -->
+<div id="trivia" class="page">
+
+    <iframe
+        src="trivia.html"
+        style="
+            width:100%;
+            height:90vh;
+            border:none;
+            border-radius:15px;
+        ">
+    </iframe>
+
+    <br><br>
+
+    <button onclick="goTo('main')" class="ghost">
+        Return To Menu
+    </button>
+
+</div>
 
 
 </div>
@@ -326,11 +341,12 @@ Return to Menu
    ------------------------- */
 function goTo(pageId){
   const pages = [
-    "main",
-    "roulette",
-    "poker",
-    "mining"
+"main",
+"roulette",
+"trivia",
+"mining"
 ];
+
   pages.forEach(id=>{
     const el = document.getElementById(id);
     el.classList.remove('show');
@@ -353,7 +369,7 @@ function goTo(pageId){
 
 (function setMenuImages(){
   const rouletteImg = document.getElementById('img-roulette');
-  const pokerImg = document.getElementById('img-poker');
+  goTo('trivia')
 
   // Try to use platform-provided refs (these variables are injected by the environment that returned images).
   // If not available, use fallback public images.
