@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Science Facts Drop-Down</title>
+  <style>
+    details {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
+      max-width: 500px;
+      font-family: Arial, sans-serif;
+    }
+
+    summary {
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none; /* Prevents text highlighting on rapid clicks */
+    }
+
+    details[open] summary {
+      margin-bottom: 10px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Did You Know?</h2>
+
+  <!-- Fact 1 -->
+  <details>
+    <summary>Why is the sky blue? ...</summary>
+    <p>Sunlight reaches Earth's atmosphere and is scattered in all directions by gases and particles. Blue light is scattered more than other colors because it travels as shorter, smaller waves.</p>
+  </details>
+
+  <!-- Fact 2 -->
+  <details>
+    <summary>How hot is a bolt of lightning? ...</summary>
+    <p>A single bolt of lightning can heat the air around it to roughly 50,000°F (27,700°C)—which is about five times hotter than the surface of the sun.</p>
+  </details>
+
+</body>
+</html>
