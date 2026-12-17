@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,90 +9,206 @@
 
 <style>
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,sans-serif;
+/* ===================================
+   WEBSITE DESIGN
+   Edit colors here!
+=================================== */
+
+:root {
+    --ocean-light: #60ceff;
+    --ocean-dark: #001328;
+    --panel: #002b50;
+    --button: #087ac4;
+    --gold: #ffd700;
 }
 
-body{
-    background:linear-gradient(#87ceeb,#001a33);
-    color:white;
-    min-height:100vh;
+* {
+    box-sizing: border-box;
 }
 
-#topBar{
-    display:flex;
-    justify-content:space-around;
-    align-items:center;
-    padding:20px;
-    background:rgba(0,0,0,.4);
-    font-size:22px;
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+
+    background: linear-gradient(
+        180deg,
+        var(--ocean-light),
+        #0878ae,
+        var(--ocean-dark)
+    );
+
+    background-attachment: fixed;
 }
 
-#game{
-    max-width:800px;
-    margin:auto;
-    padding:30px;
+/* TOP STATISTICS */
+
+#topBar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.6);
 }
 
-#questionCard{
-    background:rgba(255,255,255,.1);
-    padding:25px;
-    border-radius:15px;
+.stat {
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    font-weight: bold;
 }
 
-#question{
-    font-size:30px;
-    margin-bottom:20px;
+/* MAIN AREA */
+
+#game {
+    max-width: 800px;
+    margin: 35px auto;
+    padding: 20px;
 }
 
-.answer{
-    width:100%;
-    padding:15px;
-    margin:8px 0;
-    border:none;
-    border-radius:10px;
-    background:#0d6efd;
-    color:white;
-    cursor:pointer;
-    font-size:18px;
+h1 {
+    font-size: 38px;
 }
 
-.answer:hover{
-    background:#0b5ed7;
+.panel {
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(0, 20, 45, 0.85);
+    border: 2px solid #00cfff;
+    margin-bottom: 20px;
 }
 
-#difficulty{
-    text-align:center;
-    margin-bottom:20px;
+/* BUTTONS */
+
+button {
+    padding: 15px 24px;
+    margin: 8px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-.diffBtn{
-    padding:12px 20px;
-    margin:5px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-    background:gold;
-    font-weight:bold;
+button:hover:not(:disabled) {
+    transform: scale(1.04);
 }
 
-#resultScreen{
-    display:none;
-    text-align:center;
-    margin-top:30px;
+button:disabled {
+    cursor: default;
 }
 
-#restart{
-    padding:12px 20px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-    background:limegreen;
-    color:white;
-    font-size:18px;
+.easy {
+    background: #38d879;
+}
+
+.normal {
+    background: #ffd447;
+}
+
+.hard {
+    background: #ff6868;
+}
+
+.answer {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    background: var(--button);
+    color: white;
+    border: 2px solid #4dbbff;
+}
+
+.answer:hover:not(:disabled) {
+    background: #079be8;
+}
+
+.answer.correct {
+    background: #178a45;
+    border-color: #74ff9c;
+}
+
+.answer.incorrect {
+    background: #b72e36;
+    border-color: #ff9999;
+}
+
+#question {
+    font-size: 25px;
+    margin: 20px 0;
+}
+
+#feedback {
+    min-height: 30px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* DIVING PROGRESS */
+
+#depthTrack {
+    height: 28px;
+    border-radius: 20px;
+    background: #00101e;
+    border: 2px solid white;
+    overflow: hidden;
+}
+
+#depthFill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #00ffff,
+        #0077ff
+    );
+    transition: width 0.6s;
+}
+
+#diver {
+    font-size: 35px;
+    margin: 15px;
+}
+
+/* RESULTS */
+
+#questionCard,
+#resultScreen {
+    display: none;
+}
+
+#restart {
+    background: #2ecc71;
+}
+
+.backButton {
+    display: inline-block;
+    margin: 15px;
+    padding: 12px 20px;
+    color: white;
+    background: #003c66;
+    text-decoration: none;
+    border-radius: 10px;
+    border: 1px solid #00cfff;
+}
+
+@media(max-width:600px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    #game {
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
 }
 
 </style>
@@ -99,308 +216,900 @@ body{
 
 <body>
 
+<!-- ===================================
+     TOP BAR
+=================================== -->
+
 <div id="topBar">
 
-<div>
-✅ Correct:
-<span id="correct">0</span>
+    <div class="stat">
+        ✅ Correct:
+        <span id="correct">0</span>
+    </div>
+
+    <div class="stat">
+        ❌ Wrong:
+        <span id="wrong">0</span>
+    </div>
+
+    <div class="stat">
+        💎 Treasure:
+        <span id="treasure">0</span>
+    </div>
+
+    <div class="stat">
+        🌊 Depth:
+        <span id="depth">0</span>m
+    </div>
+
 </div>
 
-<div>
-❌ Wrong:
-<span id="wrong">0</span>
-</div>
 
-<div>
-💎 Treasure:
-<span id="treasure">0</span>
-</div>
-
-</div>
+<!-- ===================================
+     MAIN GAME
+=================================== -->
 
 <div id="game">
 
-<div id="difficulty">
-
 <h1>🌊 Deep Dive Trivia</h1>
-<br>
 
-<button class="diffBtn" onclick="startGame('easy')">
-Easy
+<p>
+Answer questions and explore the ocean!
+</p>
+
+
+<!-- DIFFICULTY SELECTION -->
+
+<div id="difficulty" class="panel">
+
+<h2>🎮 Select Difficulty</h2>
+
+<p>
+Every difficulty has its own question bank.
+</p>
+
+<button class="easy" onclick="startGame('easy')">
+🟢 Easy
 </button>
 
-<button class="diffBtn" onclick="startGame('normal')">
-Normal
+<button class="normal" onclick="startGame('normal')">
+🟡 Normal
 </button>
 
-<button class="diffBtn" onclick="startGame('hard')">
-Hard
+<button class="hard" onclick="startGame('hard')">
+🔴 Hard
 </button>
 
 </div>
 
-<div id="questionCard">
 
-<div id="question">
-Choose Difficulty To Begin
-</div>
+<!-- QUESTIONS -->
+
+<div id="questionCard" class="panel">
+
+<h3 id="progressText"></h3>
+
+<h2 id="question"></h2>
 
 <div id="answers"></div>
 
+<p id="feedback" aria-live="polite"></p>
+
 </div>
 
-<div id="resultScreen">
+
+<!-- DEPTH -->
+
+<div class="panel">
+
+<h2>🤿 Diving Progress</h2>
+
+<div id="depthTrack">
+    <div id="depthFill"></div>
+</div>
+
+<div id="diver">🤿</div>
+
+</div>
+
+
+<!-- RESULTS -->
+
+<div id="resultScreen" class="panel">
 
 <h1>🏆 Expedition Complete!</h1>
-
-<br>
 
 <h2>
 Score:
 <span id="finalScore"></span>
 </h2>
 
-<br>
-
 <h2>
-Treasure:
-💎 <span id="treasureScore"></span>
+💎 Treasure:
+<span id="treasureScore"></span>
 </h2>
 
-<br>
+<h2>
+🌊 Depth:
+<span id="finalDepth"></span>m
+</h2>
 
-<button id="restart">
-Play Again
+<p id="finalMessage"></p>
+
+<button id="restart" onclick="restartGame()">
+🔄 Play Again
 </button>
 
 </div>
 
+
+<a href="index.html" target="_top" class="backButton">
+⬅ Return to Main Menu
+</a>
+
 </div>
+
 
 <script>
 
-const questions = [
+/* ======================================================
+   SETTINGS
+
+   CHANGE THESE TO CUSTOMIZE YOUR GAME
+====================================================== */
+
+const GAME_SETTINGS = {
+
+    questionsPerGame: 7,
+
+    metersPerCorrectAnswer: 20,
+
+    treasureRewards: {
+        easy: 25,
+        normal: 50,
+        hard: 100
+    },
+
+    answerDelay: 1100
+
+};
+
+
+/* ======================================================
+   QUESTION BANK
+
+   THIS IS WHERE YOU ADD QUESTIONS!
+
+   Each difficulty has its own list.
+
+   HOW QUESTIONS WORK:
+
+   question = What the player sees
+   answers = The four possible answers
+   correct = Which answer is correct
+
+   IMPORTANT:
+   0 = First answer
+   1 = Second answer
+   2 = Third answer
+   3 = Fourth answer
+
+   Answers are automatically shuffled during gameplay.
+====================================================== */
+
+
+const QUESTION_BANK = {
+
+
+/* ======================================================
+   🟢 EASY QUESTIONS
+====================================================== */
+
+easy: [
 
 {
-question:"What does HTML stand for?",
-answers:[
-"HyperText Markup Language",
-"HighText Machine Language",
-"Home Tool Markup Language",
-"Hyper Transfer Machine Language"
-],
-correct:0
+    question: "Which planet is called the Red Planet?",
+    answers: [
+        "Earth",
+        "Mars",
+        "Jupiter",
+        "Venus"
+    ],
+    correct: 1
 },
 
 {
-question:"What does CSS stand for?",
-answers:[
-"Cascading Style Sheets",
-"Computer Style Sheets",
-"Creative Style Sheets",
-"Color Style Sheets"
-],
-correct:0
+    question: "How many sides does a triangle have?",
+    answers: [
+        "4",
+        "5",
+        "3",
+        "6"
+    ],
+    correct: 2
 },
 
 {
-question:"Which language makes websites interactive?",
-answers:[
-"JavaScript",
-"CSS",
-"HTML",
-"PNG"
-],
-correct:0
+    question: "What color is a ruby?",
+    answers: [
+        "Blue",
+        "Green",
+        "Yellow",
+        "Red"
+    ],
+    correct: 3
 },
 
 {
-question:"Which planet is known as the Red Planet?",
-answers:[
-"Mars",
-"Earth",
-"Jupiter",
-"Venus"
-],
-correct:0
+    question: "What does HTML help create?",
+    answers: [
+        "Web pages",
+        "Physical books",
+        "Batteries",
+        "Car engines"
+    ],
+    correct: 0
 },
 
 {
-question:"How many sides does a hexagon have?",
-answers:[
-"6",
-"5",
-"7",
-"8"
-],
-correct:0
+    question: "How many days are in a week?",
+    answers: [
+        "5",
+        "7",
+        "8",
+        "10"
+    ],
+    correct: 1
 },
 
 {
-question:"What game is famous for blocks and crafting?",
-answers:[
-"Minecraft",
-"Tetris",
-"Pong",
-"Pac‑Man"
-],
-correct:0
+    question: "Which animal lives in the ocean?",
+    answers: [
+        "Tiger",
+        "Elephant",
+        "Dolphin",
+        "Horse"
+    ],
+    correct: 2
 },
 
 {
-question:"What does FPS mean?",
-answers:[
-"Frames Per Second",
-"Files Per Second",
-"Fast Pixel System",
-"Frame Program Speed"
-],
-correct:0
+    question: "What is 12 × 5?",
+    answers: [
+        "50",
+        "55",
+        "65",
+        "60"
+    ],
+    correct: 3
+},
+
+{
+    question: "Which planet do humans live on?",
+    answers: [
+        "Earth",
+        "Saturn",
+        "Mars",
+        "Neptune"
+    ],
+    correct: 0
+},
+
+{
+    question: "What does CSS control on a website?",
+    answers: [
+        "Internet speed",
+        "Appearance and styling",
+        "Computer temperature",
+        "Battery charging"
+    ],
+    correct: 1
+},
+
+{
+    question: "Which gas do humans need to breathe?",
+    answers: [
+        "Helium",
+        "Neon",
+        "Oxygen",
+        "Argon"
+    ],
+    correct: 2
 }
 
-];
+],
+
+
+/* ======================================================
+   🟡 NORMAL QUESTIONS
+====================================================== */
+
+normal: [
+
+{
+    question: "What does CPU stand for?",
+    answers: [
+        "Computer Processing Utility",
+        "Central Program User",
+        "Control Power Unit",
+        "Central Processing Unit"
+    ],
+    correct: 3
+},
+
+{
+    question: "Which language makes websites interactive?",
+    answers: [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "PNG"
+    ],
+    correct: 0
+},
+
+{
+    question: "What does GPU stand for?",
+    answers: [
+        "General Processing Utility",
+        "Graphics Processing Unit",
+        "Graphical Power User",
+        "Global Program Unit"
+    ],
+    correct: 1
+},
+
+{
+    question: "What is the chemical symbol for gold?",
+    answers: [
+        "Ag",
+        "Fe",
+        "Au",
+        "Go"
+    ],
+    correct: 2
+},
+
+{
+    question: "What does RAM stand for?",
+    answers: [
+        "Rapid Access Machine",
+        "Read All Memory",
+        "Random Application Module",
+        "Random Access Memory"
+    ],
+    correct: 3
+},
+
+{
+    question: "Which unit measures electric current?",
+    answers: [
+        "Ampere",
+        "Volt",
+        "Watt",
+        "Ohm"
+    ],
+    correct: 0
+},
+
+{
+    question: "What does CSS stand for?",
+    answers: [
+        "Computer Style System",
+        "Cascading Style Sheets",
+        "Creative Style Software",
+        "Color Styling Syntax"
+    ],
+    correct: 1
+},
+
+{
+    question: "What is the square root of 144?",
+    answers: [
+        "10",
+        "11",
+        "12",
+        "14"
+    ],
+    correct: 2
+},
+
+{
+    question: "Which part of a computer stores data long-term?",
+    answers: [
+        "CPU",
+        "RAM",
+        "GPU",
+        "SSD"
+    ],
+    correct: 3
+},
+
+{
+    question: "Which planet is the largest in our solar system?",
+    answers: [
+        "Jupiter",
+        "Earth",
+        "Saturn",
+        "Neptune"
+    ],
+    correct: 0
+}
+
+],
+
+
+/* ======================================================
+   🔴 HARD QUESTIONS
+====================================================== */
+
+hard: [
+
+{
+    question: "What is the approximate speed of light in a vacuum?",
+    answers: [
+        "150,000 km/s",
+        "300,000 km/s",
+        "30,000 km/s",
+        "3,000 km/s"
+    ],
+    correct: 1
+},
+
+{
+    question: "Which equation is Ohm's law?",
+    answers: [
+        "P = mv",
+        "F = ma",
+        "V = IR",
+        "E = mc"
+    ],
+    correct: 2
+},
+
+{
+    question: "What does HTTP stand for?",
+    answers: [
+        "High Transfer Text Program",
+        "Hyper Tool Transfer Protocol",
+        "Host Text Transmission Process",
+        "Hypertext Transfer Protocol"
+    ],
+    correct: 3
+},
+
+{
+    question: "What is the atomic number of carbon?",
+    answers: [
+        "6",
+        "8",
+        "12",
+        "14"
+    ],
+    correct: 0
+},
+
+{
+    question: "Which particle has a negative electric charge?",
+    answers: [
+        "Proton",
+        "Electron",
+        "Neutron",
+        "Photon"
+    ],
+    correct: 1
+},
+
+{
+    question: "What is the binary representation of decimal 10?",
+    answers: [
+        "1001",
+        "1100",
+        "1010",
+        "1110"
+    ],
+    correct: 2
+},
+
+{
+    question: "What is the SI unit of electrical resistance?",
+    answers: [
+        "Volt",
+        "Ampere",
+        "Watt",
+        "Ohm"
+    ],
+    correct: 3
+},
+
+{
+    question: "What is the chemical formula for sulfuric acid?",
+    answers: [
+        "H2SO4",
+        "HCl",
+        "H2O2",
+        "HNO3"
+    ],
+    correct: 0
+},
+
+{
+    question: "What is the derivative of x squared?",
+    answers: [
+        "x",
+        "2x",
+        "x cubed",
+        "2"
+    ],
+    correct: 1
+},
+
+{
+    question: "Which law relates pressure and volume at constant temperature?",
+    answers: [
+        "Newton's First Law",
+        "Ohm's Law",
+        "Boyle's Law",
+        "Hooke's Law"
+    ],
+    correct: 2
+}
+
+]
+
+};
+
+
+/* ======================================================
+   GAME VARIABLES
+
+   You usually do not need to edit these.
+====================================================== */
 
 let currentQuestion = 0;
+
 let correct = 0;
+
 let wrong = 0;
+
 let treasure = 0;
 
-let difficultyMultiplier = 1;
+let depth = 0;
 
-const questionEl =
-document.getElementById("question");
+let difficulty = "easy";
 
-const answersEl =
-document.getElementById("answers");
+let activeQuestions = [];
 
-function startGame(mode){
+let answering = false;
 
-document.getElementById(
-"difficulty"
-).style.display =
-"none";
+let nextQuestionTimer = null;
 
-if(mode === "easy"){
-difficultyMultiplier = 1;
-}
 
-if(mode === "normal"){
-difficultyMultiplier = 2;
-}
+/* ======================================================
+   RANDOMIZER
+====================================================== */
 
-if(mode === "hard"){
-difficultyMultiplier = 4;
-}
+function shuffleArray(array) {
 
-loadQuestion();
+    const shuffled = [...array];
 
-}
+    for (let i = shuffled.length - 1; i > 0; i--) {
 
-function loadQuestion(){
+        const j = Math.floor(
+            Math.random() * (i + 1)
+        );
 
-if(currentQuestion >= questions.length){
+        [shuffled[i], shuffled[j]] =
+        [shuffled[j], shuffled[i]];
 
-document.getElementById(
-"questionCard"
-).style.display =
-"none";
+    }
 
-document.getElementById(
-"resultScreen"
-).style.display =
-"block";
-
-document.getElementById(
-"finalScore"
-).textContent =
-correct + "/" + questions.length;
-
-document.getElementById(
-"treasureScore"
-).textContent =
-treasure;
-
-return;
-}
-
-let q =
-questions[currentQuestion];
-
-questionEl.textContent =
-q.question;
-
-answersEl.innerHTML = "";
-
-q.answers.forEach(
-(answer,index)=>{
-
-let btn =
-document.createElement("button");
-
-btn.className =
-"answer";
-
-btn.textContent =
-answer;
-
-btn.onclick =
-function(){
-
-if(index === q.correct){
-
-correct++;
-
-let loot =
-(Math.floor(
-Math.random()*50
-)+25)
-*
-difficultyMultiplier;
-
-treasure += loot;
-
-document.getElementById(
-"correct"
-).textContent =
-correct;
-
-document.getElementById(
-"treasure"
-).textContent =
-treasure;
-
-}
-else{
-
-wrong++;
-
-document.getElementById(
-"wrong"
-).textContent =
-wrong;
+    return shuffled;
 
 }
 
-currentQuestion++;
 
-loadQuestion();
+/* ======================================================
+   START GAME
+====================================================== */
 
-};
+function startGame(mode) {
 
-answersEl.appendChild(btn);
+    if (!QUESTION_BANK[mode]) return;
 
-});
+    clearTimeout(nextQuestionTimer);
+
+    difficulty = mode;
+
+    currentQuestion = 0;
+
+    correct = 0;
+
+    wrong = 0;
+
+    treasure = 0;
+
+    depth = 0;
+
+    answering = false;
+
+    // Choose random questions from selected difficulty
+
+    activeQuestions = shuffleArray(
+        QUESTION_BANK[difficulty]
+    ).slice(
+        0,
+        GAME_SETTINGS.questionsPerGame
+    );
+
+    if (activeQuestions.length === 0) {
+        return;
+    }
+
+    // Reset statistics
+
+    document.getElementById("correct").textContent = 0;
+
+    document.getElementById("wrong").textContent = 0;
+
+    document.getElementById("treasure").textContent = 0;
+
+    document.getElementById("depth").textContent = 0;
+
+    document.getElementById("depthFill").style.width = "0%";
+
+    // Change screens
+
+    document.getElementById("difficulty").style.display = "none";
+
+    document.getElementById("resultScreen").style.display = "none";
+
+    document.getElementById("questionCard").style.display = "block";
+
+    loadQuestion();
 
 }
 
-document.getElementById(
-"restart"
-).onclick =
-function(){
 
-location.reload();
+/* ======================================================
+   LOAD QUESTION
+====================================================== */
 
-};
+function loadQuestion() {
+
+    if (currentQuestion >= activeQuestions.length) {
+
+        endGame();
+
+        return;
+
+    }
+
+    answering = false;
+
+    const question = activeQuestions[currentQuestion];
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("question").textContent =
+        question.question;
+
+    document.getElementById("progressText").textContent =
+        "Question " +
+        (currentQuestion + 1) +
+        " of " +
+        activeQuestions.length;
+
+    const answersBox =
+        document.getElementById("answers");
+
+    answersBox.innerHTML = "";
+
+    // Randomize answer positions while keeping
+    // the correct answer attached to its original index.
+
+    const shuffledAnswers = shuffleArray(
+        question.answers.map((text, index) => ({
+            text: text,
+            originalIndex: index
+        }))
+    );
+
+    shuffledAnswers.forEach(answer => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+
+        button.textContent = answer.text;
+
+        button.addEventListener("click", () => {
+
+            checkAnswer(
+                answer.originalIndex,
+                button
+            );
+
+        });
+
+        answersBox.appendChild(button);
+
+    });
+
+}
+
+
+/* ======================================================
+   CHECK ANSWERS
+====================================================== */
+
+function checkAnswer(selectedIndex, selectedButton) {
+
+    if (answering) return;
+
+    answering = true;
+
+    const question = activeQuestions[currentQuestion];
+
+    const feedback =
+        document.getElementById("feedback");
+
+    document.querySelectorAll(".answer").forEach(button => {
+
+        button.disabled = true;
+
+    });
+
+    if (selectedIndex === question.correct) {
+
+        correct++;
+
+        const reward =
+            GAME_SETTINGS.treasureRewards[difficulty];
+
+        treasure += reward;
+
+        depth += GAME_SETTINGS.metersPerCorrectAnswer;
+
+        selectedButton.classList.add("correct");
+
+        feedback.textContent =
+            "✅ Correct! +" +
+            reward +
+            " Treasure!";
+
+        feedback.style.color = "#73ff9a";
+
+    } else {
+
+        wrong++;
+
+        selectedButton.classList.add("incorrect");
+
+        feedback.textContent =
+            "❌ Incorrect! Correct answer: " +
+            question.answers[question.correct];
+
+        feedback.style.color = "#ff9999";
+
+    }
+
+    updateStats();
+
+    nextQuestionTimer = setTimeout(() => {
+
+        currentQuestion++;
+
+        loadQuestion();
+
+    }, GAME_SETTINGS.answerDelay);
+
+}
+
+
+/* ======================================================
+   UPDATE STATISTICS
+====================================================== */
+
+function updateStats() {
+
+    document.getElementById("correct").textContent = correct;
+
+    document.getElementById("wrong").textContent = wrong;
+
+    document.getElementById("treasure").textContent = treasure;
+
+    document.getElementById("depth").textContent = depth;
+
+    const maxDepth =
+        activeQuestions.length *
+        GAME_SETTINGS.metersPerCorrectAnswer;
+
+    const progress =
+        maxDepth > 0
+        ? Math.min(100, depth / maxDepth * 100)
+        : 0;
+
+    document.getElementById("depthFill").style.width =
+        progress + "%";
+
+}
+
+
+/* ======================================================
+   END GAME
+====================================================== */
+
+function endGame() {
+
+    document.getElementById("questionCard").style.display = "none";
+
+    document.getElementById("resultScreen").style.display = "block";
+
+    document.getElementById("finalScore").textContent =
+        correct + " / " + activeQuestions.length;
+
+    document.getElementById("treasureScore").textContent =
+        treasure;
+
+    document.getElementById("finalDepth").textContent =
+        depth;
+
+    const message =
+        document.getElementById("finalMessage");
+
+    if (correct === activeQuestions.length) {
+
+        message.textContent =
+            "🌟 PERFECT EXPEDITION! You reached the ocean floor!";
+
+    } else if (correct >= Math.ceil(activeQuestions.length * 0.7)) {
+
+        message.textContent =
+            "💎 Excellent work! You found lots of treasure!";
+
+    } else if (correct >= Math.ceil(activeQuestions.length * 0.4)) {
+
+        message.textContent =
+            "🌊 Good diving! Keep exploring!";
+
+    } else {
+
+        message.textContent =
+            "🤿 Keep practicing! More treasure awaits!";
+
+    }
+
+}
+
+
+/* ======================================================
+   RESTART GAME
+====================================================== */
+
+function restartGame() {
+
+    clearTimeout(nextQuestionTimer);
+
+    document.getElementById("difficulty").style.display = "block";
+
+    document.getElementById("resultScreen").style.display = "none";
+
+    document.getElementById("questionCard").style.display = "none";
+
+    document.getElementById("feedback").textContent = "";
+
+    correct = 0;
+
+    wrong = 0;
+
+    treasure = 0;
+
+    depth = 0;
+
+    updateStats();
+
+}
 
 </script>
 

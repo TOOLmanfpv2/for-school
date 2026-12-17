@@ -63,68 +63,120 @@
 </style>
 </head>
 <body>
-  <div id="loginScreen" style="
+<!-- WEBSITE LOGIN SYSTEM -->
+
+<div id="loginScreen" style="
     position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
+    inset:0;
     background:#111;
     color:white;
     display:flex;
+    flex-direction:column;
     justify-content:center;
     align-items:center;
-    flex-direction:column;
     z-index:99999;
     font-family:Arial,sans-serif;
+    text-align:center;
 ">
-    <h1>🔒  Login</h1>
-    <p>Enter Password</p>
+
+    <h1>🔒 Game Hub Login</h1>
+
+    <p>Authorized Users Only</p>
+
+    <input
+        type="text"
+        id="usernameInput"
+        placeholder="Enter Your Name"
+        autocomplete="off"
+        style="
+            padding:12px;
+            width:250px;
+            margin:10px;
+            border-radius:8px;
+            border:none;
+            font-size:18px;
+        "
+    >
 
     <input
         type="password"
         id="passwordInput"
-        placeholder="Password"
+        placeholder="Enter Passcode"
         style="
-            padding:10px;
-            font-size:18px;
+            padding:12px;
+            width:250px;
+            margin:10px;
             border-radius:8px;
             border:none;
-            margin:10px;
+            font-size:18px;
         "
     >
 
-    <button
-        onclick="checkPassword()"
-        style="
-            padding:10px 20px;
-            font-size:18px;
-            cursor:pointer;
-            border:none;
-            border-radius:8px;
-            background:gold;
-        "
-    >
-        Enter
+    <button onclick="checkPassword()" style="
+        background:gold;
+        color:black;
+        border:none;
+        padding:12px 30px;
+        border-radius:8px;
+        font-size:18px;
+        cursor:pointer;
+        margin:15px;
+    ">
+        LOGIN
     </button>
 
-    <p id="errorMessage" style="color:red;"></p>
+    <p id="errorMessage" style="color:#ff5555;"></p>
+
 </div>
 
 <script>
-function checkPassword() {
-    const password = document.getElementById("passwordInput").value;
 
-    if (password === "Red_Bull_gives_you_wings") {
-        document.getElementById("loginScreen").style.display = "none";
+// ===================================
+// APPROVED USERS LIST
+// ===================================
+
+const allowedUsers = [
+    { name: "Theo", code: "Bill 876" },
+    { name: "roary ", code: "Bill 876" },
+    { name: " p1", code: "Bill 876" }
+];
+
+// ===================================
+// LOGIN CHECKER
+// ===================================
+
+function checkPassword() {
+
+    const username = document.getElementById(
+        "usernameInput"
+    ).value.trim().toLowerCase();
+
+    const password = document.getElementById(
+        "passwordInput"
+    ).value;
+
+    const approvedUser = allowedUsers.find(user =>
+        user.name.toLowerCase() === username &&
+        user.code === password
+    );
+
+    if (approvedUser) {
+
+        document.getElementById(
+            "loginScreen"
+        ).style.display = "none";
+
     } else {
-        document.getElementById("errorMessage").textContent =
-            "Incorrect Password";
+
+        document.getElementById(
+            "errorMessage"
+        ).textContent =
+        "❌ Name or passcode incorrect. Access denied.";
+
     }
 }
-</script>
-<div class="container">
 
+</script>
   <!-- MAIN MENU -->
 <div id="main" class="page show">
     <h1>game Hub</h1>
